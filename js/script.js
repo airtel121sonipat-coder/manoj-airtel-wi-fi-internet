@@ -433,6 +433,8 @@ document.addEventListener('click', (e) => {
     gtag('event', 'phone_call_click', { event_category: 'Contact', event_label: link.href });
   } else if (link.href.includes('wa.me')) {
     gtag('event', 'whatsapp_click', { event_category: 'Contact', event_label: link.closest('.plan-card') ? 'Plan CTA' : (link.id || link.className || 'WhatsApp Link') });
+  } else if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps|maps\.apple|maps\.google/.test(link.href)) {
+    gtag('event', 'directions_click', { event_category: 'Contact', event_label: link.href });
   }
 });
 
