@@ -14,6 +14,82 @@ const PAGE_TAG = (() => {
 })();
 function tagMsg(m) { return String(m).indexOf('[Website-') > -1 ? String(m) : m + ' [' + PAGE_TAG + ']'; }
 function fbContact() { try { if (typeof fbq === 'function') fbq('track', 'Contact'); } catch (e) {} }
+
+// ===== WhatsApp + customer location (optional; waits at most 5 seconds) =====
+// On a WhatsApp tap we ask the browser for the customer's location once per visit and add it
+// as a Google Maps link below the [Website-xxx] tag. If the customer skips, blocks or the
+// 5 seconds run out, WhatsApp simply opens as before, without a location.
+var WA_LOC_MS = 5000;
+function waGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function waSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+function waWithLoc(url, loc) {
+  if (!loc || url.indexOf('maps.google.com') > -1) return url;
+  var add = encodeURIComponent('\n📍 Location: ' + loc);
+  if (url.indexOf('text=') > -1) return url.replace(/(text=[^&#]*)/, function (m) { return m + add; });
+  return url + (url.indexOf('?') > -1 ? '&' : '?') + 'text=' + add;
+}
+function waPerm(cb) {
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (r) { cb(r.state); }, function () { cb('prompt'); });
+      return;
+    }
+  } catch (e) {}
+  cb('prompt');
+}
+function waAsk(cb) {
+  var c = waGet('waLoc');
+  if (c) { cb(c === 'no' ? '' : c); return; }
+  if (!navigator.geolocation) { waSet('waLoc', 'no'); cb(''); return; }
+  waPerm(function (state) {
+    if (state === 'denied') { waSet('waLoc', 'no'); cb(''); return; }
+    var done = false, toast = null, timer = null;
+    function fin(loc, why) {
+      if (done) { if (loc) waSet('waLoc', loc); return; }
+      done = true; clearTimeout(timer);
+      if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+      waSet('waLoc', loc || 'no');
+      try { if (typeof gtag === 'function') gtag('event', 'whatsapp_location', { event_category: 'Contact', event_label: loc ? 'shared' : why }); } catch (e) {}
+      cb(loc || '');
+    }
+    if (state !== 'granted') {
+      toast = document.createElement('div');
+      toast.className = 'xb-toast';
+      toast.setAttribute('role', 'status');
+      toast.innerHTML = '<span>📍 Adding your location helps us find you faster. Tap Allow (up to 5 seconds). WhatsApp opens either way.</span>';
+      var skip = document.createElement('button');
+      skip.type = 'button';
+      skip.textContent = 'Skip';
+      skip.addEventListener('click', function () { fin('', 'skipped'); });
+      toast.appendChild(skip);
+      document.body.appendChild(toast);
+    }
+    timer = setTimeout(function () { fin('', 'timeout'); }, WA_LOC_MS);
+    try {
+      navigator.geolocation.getCurrentPosition(function (p) {
+        fin('https://maps.google.com/?q=' + p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6), '');
+      }, function (err) {
+        fin('', err && err.code === 1 ? 'denied' : 'unavailable');
+      }, { enableHighAccuracy: false, timeout: WA_LOC_MS, maximumAge: 600000 });
+    } catch (e) { fin('', 'error'); }
+  });
+}
+function waOpen(url, newTab) {
+  waAsk(function (loc) {
+    var u = waWithLoc(url, loc);
+    if (newTab === false) { window.location.href = u; return; }
+    var w = null;
+    try { w = window.open(u, '_blank'); } catch (e) {}
+    if (w) { try { w.opener = null; } catch (e) {} } else { window.location.href = u; }
+  });
+}
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  waOpen(a.href, a.target === '_blank');
+}, true);
+
 async function loadJSON(path) {
   const fullPath = DATA_BASE + path;
   try {
@@ -35,7 +111,7 @@ if (leadForm) {
     const phone = document.getElementById('leadPhone').value.trim();
     const service = document.getElementById('leadService').value;
     const msg = `Hello, my name is ${name} (${phone}). I'm interested in ${service}. Please call me back.`;
-    fbContact(); window.open(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, '_blank');
+    fbContact(); waOpen(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, true);
   });
 }
 
@@ -111,7 +187,7 @@ if (areaSearchInput) {
     btn.addEventListener('click', () => {
       const area = btn.dataset.area;
       const msg = `Hi Manoj Airtel, please check Airtel Fiber/AirFiber availability in ${area}.`;
-      fbContact(); window.open(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, '_blank');
+      fbContact(); waOpen(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, true);
     });
   });
 }
@@ -413,7 +489,7 @@ document.querySelectorAll('.yt-embed[data-yt-id]').forEach(box => {
     if (!name || !phone) return;
     let msg = `Hello, main ${name} hoon. Mera number ${phone} hai. Please check karein ki mere area mein Airtel Fiber/AirFiber connection available hai ya nahi.`;
     if (locationText) msg += `\nMeri location: ${locationText}`;
-    fbContact(); window.open(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, '_blank', 'noopener');
+    fbContact(); waOpen(`https://wa.me/919255820000?text=${encodeURIComponent(tagMsg(msg))}`, true);
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'Lead Form', event_label: 'Check Your Area Form' });
   });
 })();
@@ -444,3 +520,42 @@ if (leadForm) {
     if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'Lead Form', event_label: 'Get a Callback Form' });
   });
 }
+
+// ===== Pincode check (opens WhatsApp with the pincode) =====
+document.querySelectorAll('form[data-pin-form]').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = f.querySelector('input[name="pin"]');
+    var err = f.querySelector('.xb-err');
+    var pin = ((inp && inp.value) || '').replace(/\D/g, '');
+    if (pin.length !== 6) { if (err) err.textContent = 'Please enter a 6-digit pincode.'; return; }
+    if (err) err.textContent = '';
+    var place = f.getAttribute('data-place');
+    var msg = 'Hello, please check Airtel Fiber/AirFiber availability for pincode ' + pin + (place ? ' (' + place + ')' : '') + '.';
+    fbContact();
+    waOpen('https://wa.me/919255820000?text=' + encodeURIComponent(tagMsg(msg)), true);
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', { event_category: 'Lead Form', event_label: 'Pincode check' });
+  });
+});
+
+// ===== "Which speed do I need?" helper =====
+document.querySelectorAll('[data-speed-helper]').forEach(function (box) {
+  var dev = box.querySelector('select[name="devices"]');
+  var use = box.querySelector('select[name="use"]');
+  var out = box.querySelector('.xb-result');
+  var btn = box.querySelector('button[type="button"]');
+  if (!dev || !use || !out || !btn) return;
+  btn.addEventListener('click', function () {
+    var d = dev.value, u = use.value, speed, price, gst, why;
+    if (d === '1-3' && u === 'light') { speed = '40 Mbps'; price = '₹499'; gst = '₹589'; why = 'A few devices on browsing, calls and YouTube run comfortably on 40 Mbps.'; }
+    else if (d === '9+' && u === 'light') { speed = '100 Mbps'; price = '₹799'; gst = '₹943'; why = 'Many devices share the line even when each one is light, so 100 Mbps gives room.'; }
+    else if (d === '1-3' || (d === '4-8' && u !== 'heavy')) { speed = '100 Mbps'; price = '₹799'; gst = '₹943'; why = 'Streaming in HD or 4K and a few video calls at once suit 100 Mbps, the plan most families choose.'; }
+    else { speed = '300 Mbps'; price = '₹1,599'; gst = '₹1,887'; why = 'Gaming, big uploads or many devices at the same time need the extra headroom of 300 Mbps.'; }
+    var msg = 'Hello, I have ' + d + ' devices and mostly ' + use.options[use.selectedIndex].text.toLowerCase() + '. Please suggest and book the ' + speed + ' Airtel plan.';
+    out.innerHTML = '<strong>Suggested: ' + speed + ' (' + price + ' + 18% GST, about ' + gst + ' a month)</strong><br>' + why +
+      '<br><span class="xb-note">Want TV channels or OTT in the same bill? Ask us about the ₹599 to ₹1,199 bundle plans. Final plan depends on what Airtel offers at your address.</span>' +
+      '<br><a class="btn btn-whatsapp" style="margin-top:.7rem" href="https://wa.me/919255820000?text=' + encodeURIComponent(tagMsg(msg)) + '" target="_blank" rel="noopener">Book this plan on WhatsApp</a>';
+    out.classList.add('show');
+  });
+});
+
