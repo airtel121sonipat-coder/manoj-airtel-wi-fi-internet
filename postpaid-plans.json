@@ -1,0 +1,156 @@
+{
+  "offer": "New Airtel postpaid plans from 8 October 2026 · Monthly rental plus 18% GST",
+  "headers": [
+    "Individual",
+    "Family of 2",
+    "Family of 3",
+    "Family of 4 (₹1,249)",
+    "Family of 4 (₹1,449)",
+    "Family of 5"
+  ],
+  "rows": [
+    {
+      "label": "Monthly Rental (+18% GST)",
+      "values": [
+        "₹499",
+        "₹749",
+        "₹1,049",
+        "₹1,249",
+        "₹1,449",
+        "₹1,799"
+      ]
+    },
+    {
+      "label": "Rental with GST",
+      "values": [
+        "₹589",
+        "₹884",
+        "₹1,238",
+        "₹1,474",
+        "₹1,710",
+        "₹2,123"
+      ]
+    },
+    {
+      "label": "SIM connections",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "label": "Unlimited data & calling",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "5G Fast Lane (compatible devices)",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Free international roaming (5 days, once a year per SIM)",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Google One 100 GB",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Adobe Express Premium",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Xstream Play",
+      "values": [
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Amazon Prime Video",
+      "values": [
+        "—",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "JioHotstar",
+      "values": [
+        "—",
+        "✓",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Apple TV+, iCloud+, Apple Music, Apple Arcade",
+      "values": [
+        "—",
+        "—",
+        "✓",
+        "✓",
+        "✓",
+        "✓"
+      ]
+    },
+    {
+      "label": "Netflix",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "✓",
+        "✓"
+      ]
+    }
+  ]
+}

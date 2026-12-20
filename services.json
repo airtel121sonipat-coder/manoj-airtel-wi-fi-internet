@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "cmsTitle": "Airtel Xstream Fiber",
+      "badge": "HOME & OFFICE WI-FI",
+      "title": "Airtel Xstream Fiber",
+      "priceTag": "Starting @ ₹499/month",
+      "features": [
+        "Superfast speeds up to 1 Gbps, unlimited data",
+        "Free Wi-Fi router + free installation",
+        "350+ TV channels & 22+ OTT apps on select plans",
+        "Free all-India landline calling"
+      ],
+      "ctaText": "Check Fiber Availability",
+      "whatsappMsg": "Hi Manoj Airtel, I want to check Airtel Fiber availability at my home/office.",
+      "link": "fiber.html"
+    },
+    {
+      "cmsTitle": "Airtel AirFiber",
+      "badge": "WIRELESS BROADBAND",
+      "title": "Airtel AirFiber",
+      "priceTag": "Starting @ ₹499/month",
+      "features": [
+        "High-speed wireless broadband — plug & play",
+        "No cable digging or outdoor wiring required",
+        "Strong, stable Wi-Fi anywhere in serviceable areas",
+        "Local customer support you can actually reach"
+      ],
+      "ctaText": "Get AirFiber",
+      "whatsappMsg": "Hi Manoj Airtel, I need an Airtel AirFiber connection.",
+      "link": "airfiber.html"
+    },
+    {
+      "cmsTitle": "Postpaid SIM & MNP",
+      "badge": "INDIVIDUAL & FAMILY",
+      "title": "Postpaid SIM & MNP Porting",
+      "priceTag": "Airtel Postpaid Plans from ₹499/month",
+      "features": [
+        "Switch to Airtel (MNP) without changing your number",
+        "KYC and SIM delivery at your address by Airtel",
+        "One bill for the whole family, up to 5 SIMs",
+        "Free international roaming pack and OTT apps on the new plans"
+      ],
+      "ctaText": "Port My Number",
+      "whatsappMsg": "Hi Manoj Airtel, I want to port my mobile number to Airtel Postpaid.",
+      "link": "postpaid.html#individual-family-postpaid"
+    },
+    {
+      "cmsTitle": "Business Leased Line",
+      "badge": "ENTERPRISE CONNECTIVITY",
+      "title": "Business Internet Leased Line (ILL)",
+      "priceTag": "Dedicated Bandwidth",
+      "features": [
+        "1:1 dedicated upload & download bandwidth",
+        "Static IP available on request (charges apply)",
+        "Priority fault response for business customers",
+        "Ideal for offices, factories, warehouses & IT setups"
+      ],
+      "ctaText": "Request Enterprise Quote",
+      "whatsappMsg": "Hi Manoj Airtel, please provide a quote for a Business Leased Line (ILL) at my company.",
+      "link": "business-internet.html"
+    },
+    {
+      "cmsTitle": "Corporate Postpaid Fraud Guard",
+      "badge": "B2B TEAM CONNECTIONS",
+      "title": "Airtel Corporate Postpaid SIMs",
+      "priceTag": "Plans from ₹349/month + GST",
+      "features": [
+        "GST invoice for registered businesses",
+        "Retain existing company numbers on bulk porting (minimum 5 numbers)",
+        "One consolidated bill for all employee SIMs",
+        "Fraud & phishing-link protection on select plans"
+      ],
+      "ctaText": "Get Corporate Rates",
+      "whatsappMsg": "Hi Manoj Airtel, I want to enquire about Corporate SIM plans for my employees.",
+      "link": "postpaid.html#corporate-postpaid"
+    },
+    {
+      "cmsTitle": "Airtel Crystal Voice Landline",
+      "badge": "FIXED VOICE LINE",
+      "title": "Airtel Crystal Voice Landline",
+      "priceTag": "Unlimited All-India Calling",
+      "features": [
+        "Clear voice quality for homes & offices",
+        "Unlimited local & STD calls across India",
+        "Intercom / parallel-ringing setup available",
+        "Bundled free with select Xstream Fiber plans"
+      ],
+      "ctaText": "Get Landline Connection",
+      "whatsappMsg": "Hi Manoj Airtel, I need a new Airtel Landline / intercom setup.",
+      "link": "fiber.html"
+    },
+    {
+      "cmsTitle": "PG & Hostel Wi-Fi",
+      "badge": "STUDENTS & TENANTS",
+      "title": "PG & Hostel Wi-Fi Connection",
+      "priceTag": "Wi-Fi for PG Owners & Hostels",
+      "features": [
+        "Airtel Xstream Fiber or AirFiber Wi-Fi connection for PGs and hostels",
+        "Free installation and free Wi-Fi router on every plan",
+        "Feasibility checked at your address before booking",
+        "Installation usually the same day, subject to feasibility"
+      ],
+      "ctaText": "Check PG Wi-Fi Connection",
+      "whatsappMsg": "Hi Manoj Airtel, I need a Wi-Fi connection for my PG/hostel room.",
+      "link": "fiber.html"
+    },
+    {
+      "cmsTitle": "Society & Apartment Bulk Wi-Fi",
+      "badge": "SOCIETIES & APARTMENTS",
+      "title": "Society & Apartment Bulk Wi-Fi Connection",
+      "priceTag": "Custom quote for your society",
+      "features": [
+        "Broadband connections for housing societies and apartments",
+        "Serves apartment complexes in Sonipat, Kundli and TDI Kingsbury",
+        "Installation planned with Airtel's team, RWA permission needed",
+        "One point of contact for the whole society"
+      ],
+      "ctaText": "Enquire for Your Society",
+      "whatsappMsg": "Hi Manoj Airtel, I want to enquire about bulk Wi-Fi connections for our society/apartment.",
+      "link": "blog/bulk-wifi-housing-society-sonipat.html"
+    }
+  ]
+}
